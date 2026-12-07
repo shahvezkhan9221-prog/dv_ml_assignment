@@ -1,0 +1,23 @@
+Total Units = SUM(Fact_Orders[Units_Sold])
+
+Order Count = DISTINCTCOUNT(Fact_Orders[Order_ID])
+
+DateTable = CALENDAR(DATE(2026, 1, 1), DATE(2026, 3, 31))
+
+Average Units per Order = DIVIDE([Total Units], [Order Count], 0)
+
+Sales YTD = TOTALYTD([Total Units], 'DateTable'[Date])
+
+Total Revenue = 
+SUMX(
+    Fact_Orders,
+    Fact_Orders[Units_Sold] *
+    RELATED(Dim_Product[Unit_Price]) *
+    (1 - Fact_Orders[Discount_Pct])
+)
+
+Year = YEAR('DateTable'[Date])
+
+month = format('datetable'[date],"mmm")
+
+YearMonth = FORMAT('DateTable'[Date], "YYYY-MM")
